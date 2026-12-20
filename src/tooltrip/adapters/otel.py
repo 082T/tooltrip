@@ -203,13 +203,20 @@ def _span_to_step(span: dict[str, Any], *, path: Path) -> TraceStep:
 
 
 def _parse_json_attribute(value: Any, *, default: JsonValue) -> JsonValue:
-    """OTEL attributes may encode JSON payloads as strings; decode if so."""
+    """OTEL attributes may encode JSON payloads as strings; decode if so.
+
+    Hostile exports can embed pathologically-deep JSON inside a string
+    attribute; ``json.loads`` raises ``RecursionError`` past CPython's
+    default recursion limit. Treat it like a decode failure and pass the
+    raw string through — the invariants downstream can inspect it as-is
+    without crashing the harness.
+    """
     if value is None:
         return default
     if isinstance(value, str):
         try:
             return json.loads(value)  # type: ignore[no-any-return]
-        except json.JSONDecodeError:
+        except (json.JSONDecodeError, RecursionError):
             return value
     if isinstance(value, (bool, int, float)):
         return value

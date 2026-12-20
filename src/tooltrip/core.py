@@ -253,15 +253,19 @@ class Harness:
         yield from self._iter_verdicts(trace)
 
     def _iter_verdicts(self, trace: Trace) -> Iterator[Verdict]:
-        for inv in self._invariants:
-            try:
-                inv.prepare(trace)
-            except Exception as exc:
-                _LOG.exception("invariant %r prepare() raised", inv.name)
-                raise InvariantError(
-                    f"Invariant {inv.name!r} raised during prepare(): {exc}"
-                ) from exc
         try:
+            # prepare() loop lives INSIDE the try so that if invariant N's
+            # prepare raises, the already-prepared invariants 0..N-1 still
+            # get their reset() called in the finally block below. Otherwise
+            # a third-party stateful invariant would leak per-trace state.
+            for inv in self._invariants:
+                try:
+                    inv.prepare(trace)
+                except Exception as exc:
+                    _LOG.exception("invariant %r prepare() raised", inv.name)
+                    raise InvariantError(
+                        f"Invariant {inv.name!r} raised during prepare(): {exc}"
+                    ) from exc
             for step_index, step in enumerate(trace.steps):
                 ctx = CheckContext(
                     trace=trace,

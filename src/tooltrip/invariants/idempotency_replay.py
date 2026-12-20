@@ -76,29 +76,30 @@ class IdempotencyReplay(Invariant):
         self._ignore_keys: frozenset[str] = (
             frozenset(ignore_response_keys) if ignore_response_keys is not None else frozenset()
         )
-        # Per-trace index: call_id → (first_occurrence_TraceStep, is_first_occurrence_of_key).
-        # Populated by `prepare`; cleared by `reset`. Keyed by the current step's
-        # call_id so lookup is O(1) and doesn't require re-hashing arguments on
-        # every check.
-        self._first_by_call_id: dict[str, TraceStep | None] = {}
+        # Per-trace index: step_index → first_occurrence_TraceStep (or None when the
+        # current step is itself the first occurrence of its (tool, arguments) key).
+        # Populated by `prepare`, cleared by `reset`. Keyed on step_index — NOT
+        # call_id — because call_id is a user-supplied string and the trace model
+        # does not require it to be unique. Step indices are unique by construction.
+        self._first_by_step_index: dict[int, TraceStep | None] = {}
 
     def prepare(self, trace: Trace) -> None:
-        """Build a call_id → first-matching-prior-step index in one O(n) pass."""
-        self._first_by_call_id.clear()
+        """Build a step_index → first-matching-prior-step index in one O(n) pass."""
+        self._first_by_step_index.clear()
         # (tool, hashable_args) → earliest TraceStep carrying that signature
         seen: dict[tuple[str, str], TraceStep] = {}
-        for step in trace.steps:
+        for i, step in enumerate(trace.steps):
             key = (step.call.tool, _arguments_key(step.call.arguments))
             prior = seen.get(key)
             if prior is None:
                 seen[key] = step
-                self._first_by_call_id[step.call.call_id] = None
+                self._first_by_step_index[i] = None
             else:
-                self._first_by_call_id[step.call.call_id] = prior
+                self._first_by_step_index[i] = prior
 
     def reset(self) -> None:
         """Clear the per-trace index."""
-        self._first_by_call_id.clear()
+        self._first_by_step_index.clear()
 
     def check(
         self,
@@ -116,8 +117,8 @@ class IdempotencyReplay(Invariant):
         # `prepare` has populated the index. If the check was called directly
         # (user-side unit test skipping the Harness), fall back to the old
         # linear scan — slower but still correct.
-        if call.call_id in self._first_by_call_id:
-            prior = self._first_by_call_id[call.call_id]
+        if ctx.step_index in self._first_by_step_index:
+            prior = self._first_by_step_index[ctx.step_index]
         else:
             prior = _find_first_matching_prior(call, ctx)
         if prior is None:

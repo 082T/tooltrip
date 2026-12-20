@@ -175,7 +175,23 @@ class TestDirectCheckFallbackPath:
             )
         )
         inv.prepare(trace)
-        assert "c0" in inv._anchor_by_call_id  # type: ignore[attr-defined]
-        assert "c1" in inv._anchor_by_call_id  # type: ignore[attr-defined]
+        # Keyed by step_index, not call_id.
+        assert 0 in inv._anchor_by_step_index  # type: ignore[attr-defined]
+        assert 1 in inv._anchor_by_step_index  # type: ignore[attr-defined]
         inv.reset()
-        assert inv._anchor_by_call_id == {}  # type: ignore[attr-defined]
+        assert inv._anchor_by_step_index == {}  # type: ignore[attr-defined]
+
+    def test_duplicate_call_ids_do_not_corrupt_verdicts(self) -> None:
+        # Regression: an earlier prepare-index design keyed on call_id;
+        # two steps sharing a call_id flipped the earlier step's verdict.
+        inv = ToolSchemaDrift(anchor="first")
+        trace = Trace(
+            steps=(
+                _step("dup", "search", {"query": "x"}),  # ABSTAIN (first)
+                _step("dup", "search", {"query": "y"}),  # PASS (same keys)
+                _step("dup", "search", {"query": "z", "extra": 1}),  # FAIL (drift)
+            )
+        )
+        report = Harness(invariants=[inv]).verify(trace)
+        statuses = [v.status for v in report.verdicts]
+        assert statuses == [VerdictStatus.ABSTAIN, VerdictStatus.PASS, VerdictStatus.FAIL]

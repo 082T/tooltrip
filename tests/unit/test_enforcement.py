@@ -65,6 +65,46 @@ class TestReplacement:
         assert enforced is not trace
         assert enforced.metadata is not trace.metadata
 
+    def test_no_failures_does_not_alias_nested_dicts(self) -> None:
+        # Regression: an earlier fix only de-aliased Trace.metadata, leaving
+        # step.call.arguments, step.call.metadata, and step.response.metadata
+        # all pointing at the input trace's dicts. Mutating any of those on
+        # the enforced trace bled into the input. Deep-copy via model_copy.
+        inv = SchemaConformance(argument_schemas={"other": {"type": "object"}})
+        trace = Trace(
+            steps=(
+                TraceStep(
+                    call=ToolCall(
+                        call_id="c0",
+                        tool="search",
+                        arguments={"q": "x", "opts": {"limit": 5}},
+                        metadata={"span_id": "abc"},
+                    ),
+                    response=ToolResponse(call_id="c0", metadata={"origin": "prod"}),
+                ),
+            ),
+            metadata={"origin": "test"},
+        )
+        report = Harness(invariants=[inv]).verify(trace)
+        enforced = replace_faulted_responses(trace, report)
+        # All nested dicts must be distinct objects.
+        assert enforced.steps[0].call.arguments is not trace.steps[0].call.arguments
+        assert enforced.steps[0].call.metadata is not trace.steps[0].call.metadata
+        assert enforced.steps[0].response.metadata is not trace.steps[0].response.metadata
+        # Even nested-nested — model_copy(deep=True) handles it.
+        assert enforced.steps[0].call.arguments["opts"] is not trace.steps[0].call.arguments["opts"]
+
+    def test_faulted_step_does_not_alias_call_arguments(self) -> None:
+        # Same regression on the rewrite path: the original code passed
+        # `call=step.call` into the new TraceStep, aliasing arguments.
+        trace = _trace()
+        report = Harness(invariants=[_schema_inv()]).verify(trace)
+        enforced = replace_faulted_responses(trace, report)
+        for new_step, old_step in zip(enforced.steps, trace.steps, strict=True):
+            assert new_step.call.arguments is not old_step.call.arguments
+            assert new_step.call.metadata is not old_step.call.metadata
+            assert new_step.response.metadata is not old_step.response.metadata
+
     def test_faulted_step_is_replaced(self) -> None:
         trace = _trace()
         report = Harness(invariants=[_schema_inv()]).verify(trace)

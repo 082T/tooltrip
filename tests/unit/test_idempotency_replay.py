@@ -200,7 +200,28 @@ class TestDirectCheckFallbackPath:
             )
         )
         inv.prepare(trace)
-        assert "c0" in inv._first_by_call_id  # type: ignore[attr-defined]
-        assert "c1" in inv._first_by_call_id  # type: ignore[attr-defined]
+        # Index keyed by step_index, not call_id — call_id is user-supplied
+        # and not required to be unique within a trace.
+        assert 0 in inv._first_by_step_index  # type: ignore[attr-defined]
+        assert 1 in inv._first_by_step_index  # type: ignore[attr-defined]
         inv.reset()
-        assert inv._first_by_call_id == {}  # type: ignore[attr-defined]
+        assert inv._first_by_step_index == {}  # type: ignore[attr-defined]
+
+    def test_duplicate_call_ids_do_not_corrupt_verdicts(self) -> None:
+        # Regression: an earlier prepare-index design keyed by call_id;
+        # two steps sharing a call_id would overwrite the earlier entry
+        # and flip its verdict. Now keyed by step_index (unique).
+        inv = IdempotencyReplay()
+        trace = Trace(
+            steps=(
+                # First call to search(q=x) with response {n: 1} — ABSTAIN (first)
+                _step(call_id="dup", content={"n": 1}, arguments={"q": "x"}),
+                # Same call, different response — FAIL
+                _step(call_id="dup", content={"n": 2}, arguments={"q": "x"}),
+                # Different args — ABSTAIN (first of its key)
+                _step(call_id="dup", content={"n": 3}, arguments={"q": "y"}),
+            )
+        )
+        report = Harness(invariants=[inv]).verify(trace)
+        statuses = [v.status for v in report.verdicts]
+        assert statuses == [VerdictStatus.ABSTAIN, VerdictStatus.FAIL, VerdictStatus.ABSTAIN]

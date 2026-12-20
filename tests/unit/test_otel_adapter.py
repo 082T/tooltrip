@@ -263,3 +263,35 @@ class TestLoadErrors:
         p.write_text(json.dumps(_wrap([span])), encoding="utf-8")
         with pytest.raises(TraceParseError, match="missing `spanId`"):
             load_otel(p)
+
+
+class TestHostileJSONAttribute:
+    def test_deeply_nested_json_in_attribute_does_not_crash(self, tmp_path: Path) -> None:
+        # json.loads raises RecursionError on sufficiently deep nesting
+        # under CPython's default recursion limit. OTEL embeds JSON inside
+        # a `stringValue`; a hostile export must not be able to kill the
+        # harness. The adapter should pass the raw string through on
+        # RecursionError.
+        depth = 20000
+        deep_json = "[" * depth + "1" + "]" * depth
+        span = _make_tool_span(
+            span_id="c0",
+            tool="search",
+            arguments={"q": "x"},
+            response_content={"ok": True},
+            start_time_nanos=0,
+        )
+        # Overwrite the response attribute with the pathological payload.
+        attrs = span["attributes"]
+        assert isinstance(attrs, list)
+        for attr in attrs:
+            assert isinstance(attr, dict)
+            if attr["key"] == "gen_ai.tool.response":
+                attr["value"] = {"stringValue": deep_json}
+        p = tmp_path / "otel.json"
+        p.write_text(json.dumps(_wrap([span])), encoding="utf-8")
+        trace = load_otel(p)
+        assert len(trace.steps) == 1
+        # The response content is passed through as the raw string, not
+        # decoded (would have blown the stack).
+        assert trace.steps[0].response.content == deep_json

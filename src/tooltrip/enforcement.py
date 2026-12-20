@@ -119,15 +119,17 @@ def replace_faulted_responses(
     for verdict in report.failures():
         failures_by_call.setdefault(verdict.call_id, []).append(verdict)
 
-    # Always construct a fresh Trace — even on the all-pass path. Returning
-    # the input `trace` would alias it; callers that then mutate the result
-    # (e.g. `enforced.metadata["enforced_at"] = ...`) would reach through
-    # pydantic's frozen guard into the dict value of the ORIGINAL trace.
+    # Always construct a fresh Trace — even on the all-pass path. Pydantic's
+    # `frozen=True` blocks REASSIGNMENT of top-level fields but does not deep-
+    # freeze the dict values: `step.response.metadata["enforced_at"] = x`
+    # would mutate the original trace's response metadata through the returned
+    # handle. Deep-copy every step via `model_copy(deep=True)` so nothing
+    # downstream aliases the input.
     new_steps: list[TraceStep] = []
     for step in trace.steps:
         fails = failures_by_call.get(step.call.call_id)
         if not fails:
-            new_steps.append(step)
+            new_steps.append(step.model_copy(deep=True))
             continue
         new_steps.append(_rewrite_step(step, fails, extra_fields))
 
@@ -164,11 +166,17 @@ def _rewrite_step(
         status=ABSTAIN_STATUS,
         is_error=True,
         timestamp=step.response.timestamp,
-        metadata=step.response.metadata,
+        # Deep-copy response metadata so a caller mutating the returned trace's
+        # response metadata doesn't bleed into the input trace. The pydantic
+        # `frozen=True` on `ToolResponse` blocks `.metadata = ...` reassignment
+        # but not `.metadata["k"] = v`.
+        metadata=dict(step.response.metadata),
     )
-    # ToolCall is frozen; it can be shared between the original and rewritten step.
+    # The call's top-level fields are immutable (strings/datetimes), but its
+    # `arguments` and `metadata` dicts can be mutated through the returned
+    # handle. Deep-copy via `model_copy(deep=True)`.
     return TraceStep(
-        call=step.call,
+        call=step.call.model_copy(deep=True),
         response=new_response,
         agent_text_after=step.agent_text_after,
     )

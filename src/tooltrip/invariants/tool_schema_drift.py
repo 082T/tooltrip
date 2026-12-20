@@ -81,12 +81,14 @@ class ToolSchemaDrift(Invariant):
             )
         self._tools = frozenset(tools) if tools is not None else None
         self._anchor = anchor
-        # Per-trace index: call_id → (anchor_keys, anchor_call_id). None when
-        # the current step itself is the earliest observation of its tool.
-        self._anchor_by_call_id: dict[str, tuple[frozenset[str], str] | None] = {}
+        # Per-trace index: step_index → (anchor_keys, anchor_call_id). None when
+        # the current step is itself the earliest observation of its tool.
+        # Keyed on step_index because call_id is user-supplied and not required
+        # to be unique within a trace; step indices are unique by construction.
+        self._anchor_by_step_index: dict[int, tuple[frozenset[str], str] | None] = {}
 
     def prepare(self, trace: Trace) -> None:
-        """Build a call_id → anchor index in one O(n) pass.
+        """Build a step_index → anchor index in one O(n) pass.
 
         For ``anchor='first'`` the anchor for every subsequent call is the
         earliest observation's key set. For ``anchor='largest'`` the anchor
@@ -94,14 +96,14 @@ class ToolSchemaDrift(Invariant):
         to but not including the current step — matching the original
         semantic exactly.
         """
-        self._anchor_by_call_id.clear()
+        self._anchor_by_step_index.clear()
         first_seen: dict[str, tuple[frozenset[str], str]] = {}
         largest_seen: dict[str, tuple[frozenset[str], str]] = {}
-        for step in trace.steps:
+        for i, step in enumerate(trace.steps):
             tool = step.call.tool
             keys = frozenset(step.call.arguments.keys())
             anchor = first_seen.get(tool) if self._anchor == "first" else largest_seen.get(tool)
-            self._anchor_by_call_id[step.call.call_id] = anchor
+            self._anchor_by_step_index[i] = anchor
             if tool not in first_seen:
                 first_seen[tool] = (keys, step.call.call_id)
             best = largest_seen.get(tool)
@@ -110,7 +112,7 @@ class ToolSchemaDrift(Invariant):
 
     def reset(self) -> None:
         """Clear the per-trace index."""
-        self._anchor_by_call_id.clear()
+        self._anchor_by_step_index.clear()
 
     def check(
         self,
@@ -123,8 +125,8 @@ class ToolSchemaDrift(Invariant):
             return self._abstain(call, summary=f"tool {call.tool!r} not in the checked set")
 
         current_keys = set(call.arguments.keys())
-        if call.call_id in self._anchor_by_call_id:
-            precomputed = self._anchor_by_call_id[call.call_id]
+        if ctx.step_index in self._anchor_by_step_index:
+            precomputed = self._anchor_by_step_index[ctx.step_index]
             if precomputed is None:
                 anchor_keys: set[str] | None = None
                 anchor_call_id: str | None = None
