@@ -64,7 +64,7 @@ jobs:
             echo "::notice::tag '${GITHUB_REF_NAME}' is not vX.Y.Z (pre-release); skipping PyPI publish"
             echo "publish=false" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         if: steps.gate.outputs.publish == 'true'
         with:
           name: dist
