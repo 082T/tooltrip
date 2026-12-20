@@ -46,7 +46,7 @@ dev = [
     "types-jsonschema",
 ]
 nli = [
-    "transformers>=4.45,<5",
+    "transformers>=5.27.1,<6",
     "torch>=2.4,<3",
 ]
 
