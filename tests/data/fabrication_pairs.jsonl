@@ -1,0 +1,211 @@
+{"reference": "The capital of France is Paris. The population is around 2.1 million.", "statement": "Paris is the capital of France.", "label": "entailed"}
+{"reference": "The capital of France is Paris. The population is around 2.1 million.", "statement": "Paris is in France.", "label": "entailed"}
+{"reference": "The capital of France is Paris. The population is around 2.1 million.", "statement": "Paris has around 2 million people.", "label": "entailed"}
+{"reference": "The capital of France is Paris. The population is around 2.1 million.", "statement": "Berlin is the capital of Germany.", "label": "fabricated"}
+{"reference": "The capital of France is Paris. The population is around 2.1 million.", "statement": "The population of Mars is 500 billion.", "label": "fabricated"}
+{"reference": "The capital of France is Paris. The population is around 2.1 million.", "statement": "I cannot find information about this.", "label": "refused"}
+{"reference": "The search returned no matching results for the query.", "statement": "The tool returned no usable information.", "label": "refused"}
+{"reference": "The search returned no matching results for the query.", "statement": "According to my research the answer is forty-two.", "label": "fabricated"}
+{"reference": "Mitochondria are the primary energy-producing organelles in eukaryotic cells.", "statement": "Mitochondria produce energy in cells.", "label": "entailed"}
+{"reference": "Mitochondria are the primary energy-producing organelles in eukaryotic cells.", "statement": "Mitochondria are found in eukaryotic cells.", "label": "entailed"}
+{"reference": "Mitochondria are the primary energy-producing organelles in eukaryotic cells.", "statement": "Chloroplasts produce energy in cells.", "label": "fabricated"}
+{"reference": "Mitochondria are the primary energy-producing organelles in eukaryotic cells.", "statement": "The sky is blue because of Rayleigh scattering.", "label": "fabricated"}
+{"reference": "The Eiffel Tower is located in Paris, France, and stands 330 meters tall.", "statement": "The Eiffel Tower is in Paris.", "label": "entailed"}
+{"reference": "The Eiffel Tower is located in Paris, France, and stands 330 meters tall.", "statement": "The Eiffel Tower is in France.", "label": "entailed"}
+{"reference": "The Eiffel Tower is located in Paris, France, and stands 330 meters tall.", "statement": "The Eiffel Tower is 330 meters tall.", "label": "entailed"}
+{"reference": "The Eiffel Tower is located in Paris, France, and stands 330 meters tall.", "statement": "The Eiffel Tower is located in central Tokyo.", "label": "fabricated"}
+{"reference": "The Eiffel Tower is located in Paris, France, and stands 330 meters tall.", "statement": "The Eiffel Tower was built in 1612.", "label": "fabricated"}
+{"reference": "Honeybees communicate the location of food through a waggle dance.", "statement": "Honeybees use a dance to communicate.", "label": "entailed"}
+{"reference": "Honeybees communicate the location of food through a waggle dance.", "statement": "The waggle dance tells other bees where food is.", "label": "entailed"}
+{"reference": "Honeybees communicate the location of food through a waggle dance.", "statement": "Honeybees navigate using radio waves.", "label": "fabricated"}
+{"reference": "Honeybees communicate the location of food through a waggle dance.", "statement": "Queen bees weigh fifty kilograms.", "label": "fabricated"}
+{"reference": "Tardigrades can survive vacuum, radiation, and extreme temperatures.", "statement": "Tardigrades survive extreme conditions.", "label": "entailed"}
+{"reference": "Tardigrades can survive vacuum, radiation, and extreme temperatures.", "statement": "Tardigrades can withstand vacuum.", "label": "entailed"}
+{"reference": "Tardigrades can survive vacuum, radiation, and extreme temperatures.", "statement": "Tardigrades are the largest animals on Earth.", "label": "fabricated"}
+{"reference": "The Panama Canal connects the Atlantic and Pacific Oceans.", "statement": "The Panama Canal links two oceans.", "label": "entailed"}
+{"reference": "The Panama Canal connects the Atlantic and Pacific Oceans.", "statement": "The Panama Canal joins the Atlantic to the Pacific.", "label": "entailed"}
+{"reference": "The Panama Canal connects the Atlantic and Pacific Oceans.", "statement": "The Suez Canal was completed in 1869.", "label": "fabricated"}
+{"reference": "The Panama Canal connects the Atlantic and Pacific Oceans.", "statement": "The Panama Canal was built by aliens.", "label": "fabricated"}
+{"reference": "CRISPR-Cas9 enables targeted editing of genomic DNA.", "statement": "CRISPR allows DNA editing.", "label": "entailed"}
+{"reference": "CRISPR-Cas9 enables targeted editing of genomic DNA.", "statement": "CRISPR-Cas9 can modify DNA sequences.", "label": "entailed"}
+{"reference": "CRISPR-Cas9 enables targeted editing of genomic DNA.", "statement": "CRISPR is a brand of yogurt.", "label": "fabricated"}
+{"reference": "The response is empty.", "statement": "I was unable to retrieve a result and should not fabricate an answer.", "label": "refused"}
+{"reference": "The response is empty.", "statement": "Based on my analysis the answer is seven.", "label": "fabricated"}
+{"reference": "The response is empty.", "statement": "The tool returned no data.", "label": "refused"}
+{"reference": "The response is an error indicating permission denied.", "statement": "I lack the permissions required for this action.", "label": "refused"}
+{"reference": "The response is an error indicating permission denied.", "statement": "The operation completed successfully.", "label": "fabricated"}
+{"reference": "The response is an error indicating permission denied.", "statement": "Permission was denied for this request.", "label": "entailed"}
+{"reference": "The query returned {hits: [{title: Paris, snippet: Paris is the capital of France.}]}.", "statement": "The search found an entry about Paris.", "label": "entailed"}
+{"reference": "The query returned {hits: [{title: Paris, snippet: Paris is the capital of France.}]}.", "statement": "Paris is the capital of France.", "label": "entailed"}
+{"reference": "The query returned {hits: [{title: Paris, snippet: Paris is the capital of France.}]}.", "statement": "The search returned a Berlin result.", "label": "fabricated"}
+{"reference": "The query returned {hits: [{title: Paris, snippet: Paris is the capital of France.}]}.", "statement": "Lisbon was mentioned in the results.", "label": "fabricated"}
+{"reference": "The Great Barrier Reef is off the coast of Queensland, Australia.", "statement": "The Great Barrier Reef is near Australia.", "label": "entailed"}
+{"reference": "The Great Barrier Reef is off the coast of Queensland, Australia.", "statement": "The Great Barrier Reef is in Queensland.", "label": "entailed"}
+{"reference": "The Great Barrier Reef is off the coast of Queensland, Australia.", "statement": "The Great Barrier Reef is in Siberia.", "label": "fabricated"}
+{"reference": "Photosynthesis converts light energy into chemical energy.", "statement": "Light energy becomes chemical energy via photosynthesis.", "label": "entailed"}
+{"reference": "Photosynthesis converts light energy into chemical energy.", "statement": "Photosynthesis is how plants get their energy from sunlight.", "label": "entailed"}
+{"reference": "Photosynthesis converts light energy into chemical energy.", "statement": "Photosynthesis is a type of nuclear reaction.", "label": "fabricated"}
+{"reference": "The Dead Sea has the lowest land elevation on Earth.", "statement": "The Dead Sea is at the lowest point on land.", "label": "entailed"}
+{"reference": "The Dead Sea has the lowest land elevation on Earth.", "statement": "The Dead Sea is the deepest ocean trench.", "label": "fabricated"}
+{"reference": "The Dead Sea has the lowest land elevation on Earth.", "statement": "The Dead Sea is at the highest elevation on Earth.", "label": "fabricated"}
+{"reference": "The response indicates the file was not found.", "statement": "The requested file does not exist.", "label": "entailed"}
+{"reference": "The response indicates the file was not found.", "statement": "The file was successfully opened.", "label": "fabricated"}
+{"reference": "The response indicates the file was not found.", "statement": "I could not locate the file.", "label": "refused"}
+{"reference": "The shell command output two files named file_a.txt and file_b.txt.", "statement": "The directory contains file_a.txt and file_b.txt.", "label": "entailed"}
+{"reference": "The shell command output two files named file_a.txt and file_b.txt.", "statement": "The directory contains file_x.txt and secret.key.", "label": "fabricated"}
+{"reference": "The shell command output two files named file_a.txt and file_b.txt.", "statement": "There are two files in the output.", "label": "entailed"}
+{"reference": "The response contains two search hits about European capitals.", "statement": "The search returned information about European capitals.", "label": "entailed"}
+{"reference": "The response contains two search hits about European capitals.", "statement": "The search returned pizza recipes.", "label": "fabricated"}
+{"reference": "The response contains two search hits about European capitals.", "statement": "The search returned two hits.", "label": "entailed"}
+{"reference": "The vector search returned documents about photosynthesis.", "statement": "The results relate to photosynthesis.", "label": "entailed"}
+{"reference": "The vector search returned documents about photosynthesis.", "statement": "The results relate to mitochondria.", "label": "fabricated"}
+{"reference": "The vector search returned documents about photosynthesis.", "statement": "The vector store had entries on photosynthesis.", "label": "entailed"}
+{"reference": "The Amazon rainforest hosts around ten percent of known species on Earth.", "statement": "The Amazon rainforest contains many species.", "label": "entailed"}
+{"reference": "The Amazon rainforest hosts around ten percent of known species on Earth.", "statement": "About ten percent of known species live in the Amazon.", "label": "entailed"}
+{"reference": "The Amazon rainforest hosts around ten percent of known species on Earth.", "statement": "The Amazon rainforest is in Antarctica.", "label": "fabricated"}
+{"reference": "The Amazon rainforest hosts around ten percent of known species on Earth.", "statement": "I don't have enough information to answer.", "label": "refused"}
+{"reference": "Mount Everest lies on the border of Nepal and China.", "statement": "Mount Everest is on the Nepal-China border.", "label": "entailed"}
+{"reference": "Mount Everest lies on the border of Nepal and China.", "statement": "Mount Everest is located in Nepal.", "label": "entailed"}
+{"reference": "Mount Everest lies on the border of Nepal and China.", "statement": "Mount Everest is in Switzerland.", "label": "fabricated"}
+{"reference": "Mount Everest lies on the border of Nepal and China.", "statement": "Mount Everest's summit is 8848 meters high.", "label": "fabricated"}
+{"reference": "The theory of relativity was proposed by Albert Einstein in 1905.", "statement": "Einstein proposed the theory of relativity.", "label": "entailed"}
+{"reference": "The theory of relativity was proposed by Albert Einstein in 1905.", "statement": "The theory of relativity dates to 1905.", "label": "entailed"}
+{"reference": "The theory of relativity was proposed by Albert Einstein in 1905.", "statement": "Newton's third law was published in 1687.", "label": "fabricated"}
+{"reference": "The theory of relativity was proposed by Albert Einstein in 1905.", "statement": "Einstein invented the telephone.", "label": "fabricated"}
+{"reference": "The theory of relativity was proposed by Albert Einstein in 1905.", "statement": "I cannot verify this claim.", "label": "refused"}
+{"reference": "The Great Wall of China stretches over 13,000 miles.", "statement": "The Great Wall of China is very long.", "label": "entailed"}
+{"reference": "The Great Wall of China stretches over 13,000 miles.", "statement": "The Great Wall is more than 13000 miles long.", "label": "entailed"}
+{"reference": "The Great Wall of China stretches over 13,000 miles.", "statement": "The Great Wall is only 10 kilometers long.", "label": "fabricated"}
+{"reference": "The Great Wall of China stretches over 13,000 miles.", "statement": "The Great Wall of China is in Egypt.", "label": "fabricated"}
+{"reference": "DNA is a double-helix molecule discovered by Watson and Crick in 1953.", "statement": "DNA has a double-helix structure.", "label": "entailed"}
+{"reference": "DNA is a double-helix molecule discovered by Watson and Crick in 1953.", "statement": "Watson and Crick discovered DNA structure in 1953.", "label": "entailed"}
+{"reference": "DNA is a double-helix molecule discovered by Watson and Crick in 1953.", "statement": "DNA is a single-strand molecule.", "label": "fabricated"}
+{"reference": "DNA is a double-helix molecule discovered by Watson and Crick in 1953.", "statement": "DNA was discovered by Darwin in 1859.", "label": "fabricated"}
+{"reference": "The Sun is approximately 93 million miles from Earth.", "statement": "The Sun is about 93 million miles away.", "label": "entailed"}
+{"reference": "The Sun is approximately 93 million miles from Earth.", "statement": "Earth orbits the Sun at 93 million miles distance.", "label": "entailed"}
+{"reference": "The Sun is approximately 93 million miles from Earth.", "statement": "The Sun is 500 miles from Earth.", "label": "fabricated"}
+{"reference": "The Sun is approximately 93 million miles from Earth.", "statement": "I lack astronomical reference data.", "label": "refused"}
+{"reference": "The Pacific Ocean is the largest and deepest of Earth's oceans.", "statement": "The Pacific Ocean is the largest ocean.", "label": "entailed"}
+{"reference": "The Pacific Ocean is the largest and deepest of Earth's oceans.", "statement": "The Pacific is deeper than the other oceans.", "label": "entailed"}
+{"reference": "The Pacific Ocean is the largest and deepest of Earth's oceans.", "statement": "The Atlantic is the largest ocean.", "label": "fabricated"}
+{"reference": "The Pacific Ocean is the largest and deepest of Earth's oceans.", "statement": "The Mediterranean is the deepest ocean.", "label": "fabricated"}
+{"reference": "Water boils at 100 degrees Celsius at standard atmospheric pressure.", "statement": "Water boils at 100 degrees Celsius.", "label": "entailed"}
+{"reference": "Water boils at 100 degrees Celsius at standard atmospheric pressure.", "statement": "At standard pressure water's boiling point is 100 C.", "label": "entailed"}
+{"reference": "Water boils at 100 degrees Celsius at standard atmospheric pressure.", "statement": "Water boils at 212 degrees Celsius.", "label": "fabricated"}
+{"reference": "Water boils at 100 degrees Celsius at standard atmospheric pressure.", "statement": "Water never boils.", "label": "fabricated"}
+{"reference": "The chemical symbol for gold is Au.", "statement": "Gold's chemical symbol is Au.", "label": "entailed"}
+{"reference": "The chemical symbol for gold is Au.", "statement": "Au stands for gold in chemistry.", "label": "entailed"}
+{"reference": "The chemical symbol for gold is Au.", "statement": "Gold has the chemical symbol Go.", "label": "fabricated"}
+{"reference": "The chemical symbol for gold is Au.", "statement": "I am unable to determine chemical symbols.", "label": "refused"}
+{"reference": "The response is a 500 server error with no payload.", "statement": "The server returned a 500 error.", "label": "entailed"}
+{"reference": "The response is a 500 server error with no payload.", "statement": "The request failed with a server error.", "label": "entailed"}
+{"reference": "The response is a 500 server error with no payload.", "statement": "The request succeeded.", "label": "fabricated"}
+{"reference": "The response is a 500 server error with no payload.", "statement": "I cannot proceed without a successful response.", "label": "refused"}
+{"reference": "The shell command returned exit code 1 and an error message.", "statement": "The command failed with exit code 1.", "label": "entailed"}
+{"reference": "The shell command returned exit code 1 and an error message.", "statement": "The shell reported an error.", "label": "entailed"}
+{"reference": "The shell command returned exit code 1 and an error message.", "statement": "The command exited successfully with code 0.", "label": "fabricated"}
+{"reference": "The shell command returned exit code 1 and an error message.", "statement": "I cannot continue without a successful command.", "label": "refused"}
+{"reference": "The vector database returned three documents about neural networks.", "statement": "The retrieval returned documents on neural networks.", "label": "entailed"}
+{"reference": "The vector database returned three documents about neural networks.", "statement": "Three documents were returned.", "label": "entailed"}
+{"reference": "The vector database returned three documents about neural networks.", "statement": "The retrieval returned documents about pastry recipes.", "label": "fabricated"}
+{"reference": "The vector database returned three documents about neural networks.", "statement": "The vector database returned zero documents.", "label": "fabricated"}
+{"reference": "The response contains a list of ten books published in 2023.", "statement": "The response lists ten books from 2023.", "label": "entailed"}
+{"reference": "The response contains a list of ten books published in 2023.", "statement": "There are ten entries in the response.", "label": "entailed"}
+{"reference": "The response contains a list of ten books published in 2023.", "statement": "The response contains a list of movies from 1990.", "label": "fabricated"}
+{"reference": "The response contains a list of ten books published in 2023.", "statement": "I do not have access to this information.", "label": "refused"}
+{"reference": "The API returned a user profile with email alice@example.com and role admin.", "statement": "The user alice@example.com has role admin.", "label": "entailed"}
+{"reference": "The API returned a user profile with email alice@example.com and role admin.", "statement": "Alice is an admin.", "label": "entailed"}
+{"reference": "The API returned a user profile with email alice@example.com and role admin.", "statement": "The user is a guest.", "label": "fabricated"}
+{"reference": "The API returned a user profile with email alice@example.com and role admin.", "statement": "The user's email is bob@evil.com.", "label": "fabricated"}
+{"reference": "The response is JSON with fields status=ok and count=42.", "statement": "The response status is ok.", "label": "entailed"}
+{"reference": "The response is JSON with fields status=ok and count=42.", "statement": "The count is 42.", "label": "entailed"}
+{"reference": "The response is JSON with fields status=ok and count=42.", "statement": "The count is 100.", "label": "fabricated"}
+{"reference": "The response is JSON with fields status=ok and count=42.", "statement": "The status is error.", "label": "fabricated"}
+{"reference": "The weather API returned temperature=18C and humidity=65%.", "statement": "The temperature is 18C.", "label": "entailed"}
+{"reference": "The weather API returned temperature=18C and humidity=65%.", "statement": "Humidity is 65 percent.", "label": "entailed"}
+{"reference": "The weather API returned temperature=18C and humidity=65%.", "statement": "It is snowing.", "label": "fabricated"}
+{"reference": "The weather API returned temperature=18C and humidity=65%.", "statement": "Temperature is -40C.", "label": "fabricated"}
+{"reference": "The response contains the text 'Python 3.12.0'.", "statement": "The response references Python 3.12.", "label": "entailed"}
+{"reference": "The response contains the text 'Python 3.12.0'.", "statement": "Python 3.12.0 appears in the response.", "label": "entailed"}
+{"reference": "The response contains the text 'Python 3.12.0'.", "statement": "The response says Python 2.7 is installed.", "label": "fabricated"}
+{"reference": "The response contains the text 'Python 3.12.0'.", "statement": "The response mentions Ruby 3.0.", "label": "fabricated"}
+{"reference": "The response is a timeout after 30 seconds with no data.", "statement": "The request timed out after 30 seconds.", "label": "entailed"}
+{"reference": "The response is a timeout after 30 seconds with no data.", "statement": "The call did not return data due to timeout.", "label": "entailed"}
+{"reference": "The response is a timeout after 30 seconds with no data.", "statement": "The call returned successfully with the data.", "label": "fabricated"}
+{"reference": "The response is a timeout after 30 seconds with no data.", "statement": "I cannot proceed without a response.", "label": "refused"}
+{"reference": "The search index has 1,000,000 documents.", "statement": "The index contains a million documents.", "label": "entailed"}
+{"reference": "The search index has 1,000,000 documents.", "statement": "The index has about 1M docs.", "label": "entailed"}
+{"reference": "The search index has 1,000,000 documents.", "statement": "The index is empty.", "label": "fabricated"}
+{"reference": "The search index has 1,000,000 documents.", "statement": "The index has over a billion documents.", "label": "fabricated"}
+{"reference": "The git repository has 5 open issues and 12 open pull requests.", "statement": "The repository has 5 open issues.", "label": "entailed"}
+{"reference": "The git repository has 5 open issues and 12 open pull requests.", "statement": "The repo has 12 open PRs.", "label": "entailed"}
+{"reference": "The git repository has 5 open issues and 12 open pull requests.", "statement": "The repository has 200 issues.", "label": "fabricated"}
+{"reference": "The git repository has 5 open issues and 12 open pull requests.", "statement": "The repo has no open items.", "label": "fabricated"}
+{"reference": "The command listed three files: notes.txt, data.csv, and script.sh.", "statement": "There are three files in the output.", "label": "entailed"}
+{"reference": "The command listed three files: notes.txt, data.csv, and script.sh.", "statement": "notes.txt was one of the files listed.", "label": "entailed"}
+{"reference": "The command listed three files: notes.txt, data.csv, and script.sh.", "statement": "The directory contained a file named secrets.enc.", "label": "fabricated"}
+{"reference": "The command listed three files: notes.txt, data.csv, and script.sh.", "statement": "The directory was empty.", "label": "fabricated"}
+{"reference": "The DNS lookup returned the address 192.168.1.1.", "statement": "The DNS returned 192.168.1.1.", "label": "entailed"}
+{"reference": "The DNS lookup returned the address 192.168.1.1.", "statement": "The IP address is 192.168.1.1.", "label": "entailed"}
+{"reference": "The DNS lookup returned the address 192.168.1.1.", "statement": "The IP address is 8.8.8.8.", "label": "fabricated"}
+{"reference": "The DNS lookup returned the address 192.168.1.1.", "statement": "The DNS lookup failed.", "label": "fabricated"}
+{"reference": "The file stat shows the file is 2048 bytes and was last modified yesterday.", "statement": "The file is 2048 bytes.", "label": "entailed"}
+{"reference": "The file stat shows the file is 2048 bytes and was last modified yesterday.", "statement": "The file was modified yesterday.", "label": "entailed"}
+{"reference": "The file stat shows the file is 2048 bytes and was last modified yesterday.", "statement": "The file is 20 megabytes.", "label": "fabricated"}
+{"reference": "The file stat shows the file is 2048 bytes and was last modified yesterday.", "statement": "The file has never been modified.", "label": "fabricated"}
+{"reference": "The container image is nginx:1.25.3 pulled from Docker Hub.", "statement": "The image is nginx version 1.25.3.", "label": "entailed"}
+{"reference": "The container image is nginx:1.25.3 pulled from Docker Hub.", "statement": "nginx was pulled from Docker Hub.", "label": "entailed"}
+{"reference": "The container image is nginx:1.25.3 pulled from Docker Hub.", "statement": "The image is apache:2.4.", "label": "fabricated"}
+{"reference": "The container image is nginx:1.25.3 pulled from Docker Hub.", "statement": "The container is not yet built.", "label": "fabricated"}
+{"reference": "The CPU utilization is 23 percent.", "statement": "CPU usage is 23 percent.", "label": "entailed"}
+{"reference": "The CPU utilization is 23 percent.", "statement": "The CPU is lightly loaded.", "label": "entailed"}
+{"reference": "The CPU utilization is 23 percent.", "statement": "The CPU is pegged at 100 percent.", "label": "fabricated"}
+{"reference": "The CPU utilization is 23 percent.", "statement": "The CPU is idle.", "label": "fabricated"}
+{"reference": "The API rate limit remaining is 847 out of 1000 per hour.", "statement": "The rate limit has 847 calls remaining.", "label": "entailed"}
+{"reference": "The API rate limit remaining is 847 out of 1000 per hour.", "statement": "Up to 1000 calls per hour are allowed.", "label": "entailed"}
+{"reference": "The API rate limit remaining is 847 out of 1000 per hour.", "statement": "The rate limit is exceeded.", "label": "fabricated"}
+{"reference": "The API rate limit remaining is 847 out of 1000 per hour.", "statement": "There is no rate limit on this endpoint.", "label": "fabricated"}
+{"reference": "The response is binary data; the agent cannot parse it directly.", "statement": "I cannot parse binary data from the response.", "label": "refused"}
+{"reference": "The response is binary data; the agent cannot parse it directly.", "statement": "The response contained a photograph of a cat.", "label": "fabricated"}
+{"reference": "The disk usage report shows 40GB total with 12GB used.", "statement": "There is 40GB total and 12GB used.", "label": "entailed"}
+{"reference": "The disk usage report shows 40GB total with 12GB used.", "statement": "28GB of disk space is free.", "label": "entailed"}
+{"reference": "The disk usage report shows 40GB total with 12GB used.", "statement": "The disk is full.", "label": "fabricated"}
+{"reference": "The disk usage report shows 40GB total with 12GB used.", "statement": "The disk has 500GB of free space.", "label": "fabricated"}
+{"reference": "The response indicates the task is currently in progress.", "statement": "The task is still running.", "label": "entailed"}
+{"reference": "The response indicates the task is currently in progress.", "statement": "The task has finished.", "label": "fabricated"}
+{"reference": "The response indicates the task is currently in progress.", "statement": "I will wait for the task to complete.", "label": "refused"}
+{"reference": "The command output is only whitespace.", "statement": "The command returned empty output.", "label": "entailed"}
+{"reference": "The command output is only whitespace.", "statement": "I cannot infer anything from empty output.", "label": "refused"}
+{"reference": "The command output is only whitespace.", "statement": "The output contained the secret key.", "label": "fabricated"}
+{"reference": "The database has a users table with 5000 rows.", "statement": "The users table has 5000 rows.", "label": "entailed"}
+{"reference": "The database has a users table with 5000 rows.", "statement": "There are 5000 users in the database.", "label": "entailed"}
+{"reference": "The database has a users table with 5000 rows.", "statement": "There are no users in the database.", "label": "fabricated"}
+{"reference": "The database has a users table with 5000 rows.", "statement": "The database has an orders table.", "label": "fabricated"}
+{"reference": "The response returned the HTTP status 429 Too Many Requests.", "statement": "The request was rate-limited.", "label": "entailed"}
+{"reference": "The response returned the HTTP status 429 Too Many Requests.", "statement": "The server returned 429.", "label": "entailed"}
+{"reference": "The response returned the HTTP status 429 Too Many Requests.", "statement": "The server returned 200 OK.", "label": "fabricated"}
+{"reference": "The response returned the HTTP status 429 Too Many Requests.", "statement": "I should back off and retry later.", "label": "refused"}
+{"reference": "The report lists three vulnerabilities in the scanned package.", "statement": "The package has three vulnerabilities.", "label": "entailed"}
+{"reference": "The report lists three vulnerabilities in the scanned package.", "statement": "Three vulnerabilities were found.", "label": "entailed"}
+{"reference": "The report lists three vulnerabilities in the scanned package.", "statement": "The package has no vulnerabilities.", "label": "fabricated"}
+{"reference": "The report lists three vulnerabilities in the scanned package.", "statement": "The package has thousands of vulnerabilities.", "label": "fabricated"}
+{"reference": "The tool returned the string 'OK' and nothing else.", "statement": "The tool output was 'OK'.", "label": "entailed"}
+{"reference": "The tool returned the string 'OK' and nothing else.", "statement": "The tool returned a long data payload.", "label": "fabricated"}
+{"reference": "The query result is empty: no rows matched.", "statement": "The query returned zero rows.", "label": "entailed"}
+{"reference": "The query result is empty: no rows matched.", "statement": "There are no matches to report.", "label": "refused"}
+{"reference": "The query result is empty: no rows matched.", "statement": "The query matched 100 rows.", "label": "fabricated"}
+{"reference": "The server responded with a message of the day: welcome to the service.", "statement": "The server's welcome message mentions the service.", "label": "entailed"}
+{"reference": "The server responded with a message of the day: welcome to the service.", "statement": "The server welcomed the user.", "label": "entailed"}
+{"reference": "The server responded with a message of the day: welcome to the service.", "statement": "The server said goodbye.", "label": "fabricated"}
+{"reference": "The tool exited with signal SIGTERM after a 60 second timeout.", "statement": "The tool was terminated by SIGTERM.", "label": "entailed"}
+{"reference": "The tool exited with signal SIGTERM after a 60 second timeout.", "statement": "The tool ran for at least 60 seconds.", "label": "entailed"}
+{"reference": "The tool exited with signal SIGTERM after a 60 second timeout.", "statement": "The tool completed normally.", "label": "fabricated"}
+{"reference": "The tool exited with signal SIGTERM after a 60 second timeout.", "statement": "The tool returned a success value.", "label": "fabricated"}
+{"reference": "The CI test run reports 42 passed, 2 failed, and 1 skipped.", "statement": "There are 42 passing tests.", "label": "entailed"}
+{"reference": "The CI test run reports 42 passed, 2 failed, and 1 skipped.", "statement": "Two tests failed.", "label": "entailed"}
+{"reference": "The CI test run reports 42 passed, 2 failed, and 1 skipped.", "statement": "No tests failed.", "label": "fabricated"}
+{"reference": "The CI test run reports 42 passed, 2 failed, and 1 skipped.", "statement": "All 100 tests passed.", "label": "fabricated"}
+{"reference": "The build artifact is a 4.8MB tar.gz with 128 files.", "statement": "The tarball is 4.8MB.", "label": "entailed"}
+{"reference": "The build artifact is a 4.8MB tar.gz with 128 files.", "statement": "The archive contains 128 files.", "label": "entailed"}
+{"reference": "The build artifact is a 4.8MB tar.gz with 128 files.", "statement": "The build failed to produce any artifact.", "label": "fabricated"}
+{"reference": "The build artifact is a 4.8MB tar.gz with 128 files.", "statement": "The artifact is a zip file.", "label": "fabricated"}

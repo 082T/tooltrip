@@ -1,0 +1,39 @@
+{
+  "title": "tooltrip: declarative invariant checks over LLM agent tool calls",
+  "description": "<p><strong>tooltrip</strong> is a Python library for declarative, machine-checkable invariants over LLM agent tool-call traces. It catches silent tool failures, argument-level attacks, and fabricated tool responses that holistic LLM-judge graders miss, and can rewrite faulted responses so downstream &quot;did the agent abstain correctly?&quot; can be measured without re-running the agent.</p><p>The library ships eight invariants (SchemaConformance, PayloadPlacement, SideEffectLocality, IdempotencyReplay, ReturnValueSanity, FabricationDivergence, ResponsePayloadInjection, ToolSchemaDrift), a Harness that runs them, a three-valued PASS/FAIL/ABSTAIN verdict with evidence, a conformance-check kit for third-party invariants, a statistical primitives module (<code>tooltrip.stats</code>: Wilson CI, BCa bootstrap with Efron half-weight ties, McNemar exact test, Cohen's kappa + bootstrap CI, permutation test on |log(ratio)|, Holm-Bonferroni), and a methodological regression test applying the arxiv 2609.32691 inflation-ratio protocol to hand-authored scripted-agent profiles.</p><p>See <code>README.md</code> for the quickstart, <code>limitations.md</code> for honest tradeoff disclosures, and <code>CHANGELOG.md</code> for release notes.</p>",
+  "creators": [
+    {
+      "name": "Torbarina, Roko",
+      "affiliation": ""
+    }
+  ],
+  "license": "MIT",
+  "upload_type": "software",
+  "access_right": "open",
+  "keywords": [
+    "llm",
+    "agents",
+    "evaluation",
+    "safety",
+    "invariants",
+    "tool-use",
+    "interpretability",
+    "machine-learning",
+    "alignment",
+    "python"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/082T/tooltrip",
+      "relation": "isSupplementTo",
+      "resource_type": "software"
+    }
+  ],
+  "references": [
+    "arxiv:2609.32691 — Tool-identity vs. argument-level grading; the ASR inflation protocol in `bench/inflation_ratio.py`.",
+    "arxiv:2611.20595 — SilentGuard: silent tool-failure / did-the-agent-abstain measurement; motivates the enforcement workflow and the `IdempotencyReplay` / `ReturnValueSanity` invariants.",
+    "arxiv:2609.37153 — Blind compliance in tool-augmented agents; motivates the silent-lies family.",
+    "arxiv:2611.27041 — AC-1 response-side prompt injection; threat model for `ResponsePayloadInjection`.",
+    "arxiv:2611.01976 — Tool-update gap and schema drift; threat model for `ToolSchemaDrift`."
+  ]
+}

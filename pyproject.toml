@@ -4,27 +4,155 @@ build-backend = "hatchling.build"
 
 [project]
 name = "tooltrip"
-version = "0.0.1"
-description = "Declarative invariant checks over LLM agent tool calls."
+dynamic = ["version"]
+description = "Declarative, machine-checkable invariants over LLM agent tool calls."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "Roko Torbarina", email = "rokotorbarina9@gmail.com" }]
-keywords = ["llm", "agents", "evaluation", "safety", "invariants", "tool-use"]
+keywords = [
+    "llm",
+    "agents",
+    "evaluation",
+    "safety",
+    "invariants",
+    "tool-use",
+    "interpretability",
+]
 classifiers = [
-    "Development Status :: 1 - Planning",
+    "Development Status :: 2 - Pre-Alpha",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Intended Audience :: Science/Research",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
 ]
+dependencies = [
+    "pydantic>=2.6,<3",
+    "jsonschema>=4.0,<5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.8",
+    "mypy>=1.11",
+    "hypothesis>=6.100",
+    "pre-commit>=3.7",
+    "types-jsonschema",
+]
+nli = [
+    "transformers>=4.45,<5",
+    "torch>=2.4,<3",
+]
+
+[project.scripts]
+tooltrip = "tooltrip.__main__:main"
 
 [project.urls]
 Homepage = "https://github.com/082T/tooltrip"
 Repository = "https://github.com/082T/tooltrip"
 Issues = "https://github.com/082T/tooltrip/issues"
 
+[tool.hatch.version]
+path = "src/tooltrip/_version.py"
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/tooltrip"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/tooltrip/py.typed" = "tooltrip/py.typed"
+
+[tool.hatch.build.targets.sdist]
+# Hatch's default sdist sweeps in .hypothesis/ and .coverage; exclude them explicitly.
+exclude = [
+    ".hypothesis",
+    ".coverage",
+    "dist",
+    "docs/_build",
+    "htmlcov",
+    "*.egg-info",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+extend-exclude = ["*.md", "scratch"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+    "N",   # pep8-naming
+    "SIM", # flake8-simplify
+    "RUF", # ruff-specific
+    "D",   # pydocstyle
+]
+ignore = [
+    "D203", # one-blank-line-before-class (conflicts with D211)
+    "D213", # multi-line-summary-second-line (conflicts with D212)
+    "D107", # missing docstring in __init__ (covered by class docstring)
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["D"]      # tests don't need docstrings
+"examples/**/*.py" = ["D"]   # examples have module docstrings; main() needs none
+"src/tooltrip/_version.py" = ["D"]
+"src/tooltrip/envs/_corpora.py" = ["E501"]   # inline data corpus; long entries are fine
+"src/tooltrip/bench/replication.py" = ["E501"]   # table-aligned columns
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+mypy_path = "src"
+packages = ["tooltrip"]
+# disallow_any_explicit is OFF: pydantic's public surface uses Any in validators
+# and JsonValue descent, and the rule produces spurious errors at subclass decls.
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "-ra",
+]
+testpaths = ["tests/unit", "tests/property"]
+markers = [
+    "slow: tests that take more than a few seconds",
+    "integration: requires heavy compute or external services",
+    "nli: requires the [nli] optional extra (transformers+torch)",
+]
+
+[tool.coverage.run]
+source = ["src/tooltrip"]
+branch = true
+omit = ["*/__init__.py", "*/_version.py"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "raise NotImplementedError",
+    "if TYPE_CHECKING:",
+    'if __name__ == "__main__":',
+]

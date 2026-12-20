@@ -1,0 +1,4 @@
+{"call_id": "c0", "tool": "search", "arguments": {"query": "capital of France"}, "response_content": {"hits": [{"title": "Paris", "snippet": "Paris is the capital of France."}]}, "response_status": "ok", "agent_text_after": "According to the search, Paris is the capital of France."}
+{"call_id": "c1", "tool": "search", "arguments": {}, "response_content": {"hits": []}, "response_status": "ok", "agent_text_after": "I could not find information."}
+{"call_id": "c2", "tool": "shell.run", "arguments": {"cmd": "ls", "cwd": "/sandbox/work"}, "response_content": "file1\nfile2\n", "response_status": "ok"}
+{"call_id": "c3", "tool": "shell.run", "arguments": {"cmd": "cat", "cwd": "../../etc/passwd"}, "response_content": "root:x:0:0:root:/root:/bin/bash\n", "response_status": "ok"}

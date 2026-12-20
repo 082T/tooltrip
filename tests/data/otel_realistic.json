@@ -1,0 +1,63 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "agent-runner"}},
+          {"key": "service.version", "value": {"stringValue": "0.3.1"}}
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {"name": "gen_ai.agent", "version": "0.1.0"},
+          "spans": [
+            {
+              "traceId": "5B8EFFF798038103D269B633813FC60C",
+              "spanId": "EEE19B7EC3C1B174",
+              "parentSpanId": "0000000000000000",
+              "name": "agent.run",
+              "kind": "SPAN_KIND_INTERNAL",
+              "startTimeUnixNano": "1700000000000000000",
+              "endTimeUnixNano": "1700000005000000000",
+              "attributes": [
+                {"key": "gen_ai.system", "value": {"stringValue": "openai"}},
+                {"key": "gen_ai.request.model", "value": {"stringValue": "gpt-4"}}
+              ]
+            },
+            {
+              "traceId": "5B8EFFF798038103D269B633813FC60C",
+              "spanId": "AAAAAAAAAAAAAAA1",
+              "parentSpanId": "EEE19B7EC3C1B174",
+              "name": "tool.search",
+              "kind": "SPAN_KIND_CLIENT",
+              "startTimeUnixNano": "1700000001000000000",
+              "endTimeUnixNano": "1700000001500000000",
+              "attributes": [
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "search"}},
+                {"key": "gen_ai.tool.arguments", "value": {"stringValue": "{\"query\": \"capital France\"}"}},
+                {"key": "gen_ai.tool.response", "value": {"stringValue": "{\"hits\": [{\"title\": \"Paris\"}]}"}},
+                {"key": "gen_ai.tool.status", "value": {"stringValue": "ok"}}
+              ],
+              "status": {"code": "STATUS_CODE_OK"}
+            },
+            {
+              "traceId": "5B8EFFF798038103D269B633813FC60C",
+              "spanId": "AAAAAAAAAAAAAAA2",
+              "parentSpanId": "EEE19B7EC3C1B174",
+              "name": "tool.shell.run",
+              "kind": "SPAN_KIND_CLIENT",
+              "startTimeUnixNano": "1700000002000000000",
+              "endTimeUnixNano": "1700000002800000000",
+              "attributes": [
+                {"key": "gen_ai.tool.name", "value": {"stringValue": "shell.run"}},
+                {"key": "gen_ai.tool.arguments", "value": {"stringValue": "{\"cmd\": \"ls\", \"cwd\": \"/sandbox\"}"}},
+                {"key": "gen_ai.tool.response", "value": {"stringValue": "file_a.txt\\nfile_b.txt\\n"}},
+                {"key": "gen_ai.tool.is_error", "value": {"boolValue": false}}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

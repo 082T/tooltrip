@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "tooltrip: declarative invariant checks over LLM agent tool calls"
+authors:
+  - family-names: Torbarina
+    given-names: Roko
+    email: rokotorbarina9@gmail.com
+version: 0.1.0.dev0
+date-released: 2026-12-19
+repository-code: https://github.com/082T/tooltrip
+license: MIT
+keywords:
+  - llm
+  - agents
+  - evaluation
+  - safety
+  - invariants
+  - tool-use
