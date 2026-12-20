@@ -206,13 +206,11 @@ MIT. See [`LICENSE`](LICENSE).
 
 See [`CITATION.cff`](CITATION.cff). GitHub renders a "Cite this repository" button.
 
-This repository is archived on Zenodo; every tagged GitHub release mints a new DOI and the "all-versions" DOI always resolves to the latest archive. Grab both from your Zenodo record settings and drop them in below.
+This repository is archived on Zenodo; every tagged GitHub release mints a new DOI, and the concept DOI below always resolves to the latest archive.
 
-<!-- DOI badge — fill in after the v0.1.0 archive settles:
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
--->
+[![DOI](https://zenodo.org/badge/github/1503524512.svg)](https://doi.org/10.5281/zenodo.25457392)
 
-See [`.zenodo.json`](.zenodo.json) for the metadata Zenodo uses when archiving (authors, description, keywords, references). Edits there take effect on the next release.
+See [`.zenodo.json`](.zenodo.json) for the archive metadata (authors, description, keywords, arxiv references). Edits there take effect on the next release.
 
 ## References
 

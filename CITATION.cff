@@ -9,6 +9,10 @@ version: 0.1.0
 date-released: 2026-12-20
 repository-code: https://github.com/082T/tooltrip
 license: MIT
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25457392
+    description: Concept DOI (always resolves to the latest archived release)
 keywords:
   - llm
   - agents
