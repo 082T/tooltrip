@@ -49,8 +49,25 @@ jobs:
     permissions:
       id-token: write
     steps:
+      # Gate the PyPI upload on a stable-release tag shape (vX.Y.Z, no
+      # dev/rc/a/b suffix). Dev and prerelease tags still run the full CI
+      # matrix + build via the jobs above — useful for Zenodo archival
+      # from a GitHub pre-release — but must not burn a PyPI version slot.
+      # PyPI rejects re-uploading the same version forever, so an
+      # accidental `v0.1.0.dev0` publish would be unrecoverable.
+      - name: Gate on stable-release tag shape
+        id: gate
+        run: |
+          if [[ "${GITHUB_REF_NAME}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::tag '${GITHUB_REF_NAME}' is not vX.Y.Z (pre-release); skipping PyPI publish"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/download-artifact@v4
+        if: steps.gate.outputs.publish == 'true'
         with:
           name: dist
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
+        if: steps.gate.outputs.publish == 'true'
