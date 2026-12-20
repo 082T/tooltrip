@@ -47,7 +47,7 @@ dev = [
 ]
 nli = [
     "transformers>=4.45,<5",
-    "torch>=2.4,<3",
+    "torch>=2.15.0,<3",
 ]
 
 [project.scripts]
