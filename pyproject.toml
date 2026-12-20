@@ -31,7 +31,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "pydantic>=2.6,<3",
+    "pydantic>=2.14.4,<3",
     "jsonschema>=4.0,<5",
 ]
 
