@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-20
+
+First stable public release. Everything described in this entry is in
+the 0.1.0 wheel on PyPI and the 0.1.0 archive on Zenodo. See the
+`## [Unreleased]` section above for anything already in progress since.
+
 ### Added
 
 - `Invariant.prepare(trace)` / `Invariant.reset()`: optional hooks called by the `Harness` before/after the per-step loop so stateful invariants can precompute a per-trace index once instead of rescanning prior steps inside every `check` call. Default no-ops, so stateless invariants need not override.
@@ -109,4 +115,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CI: lint + mypy + test matrix (3.11/3.12/3.13) + build check. Pre-commit config.
 - `CITATION.cff` and this changelog.
 
-[Unreleased]: https://github.com/082T/tooltrip/compare/HEAD...HEAD
+[Unreleased]: https://github.com/082T/tooltrip/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/082T/tooltrip/releases/tag/v0.1.0

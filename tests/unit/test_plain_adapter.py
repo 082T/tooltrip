@@ -170,15 +170,22 @@ class TestLoadErrors:
             load_jsonl(path)
 
     def test_deeply_nested_json_reports_as_parse_error(self, tmp_path: Path) -> None:
-        # Deeply-nested JSON hits the stdlib decoder's recursion limit;
-        # `load_jsonl` must wrap that as `TraceParseError` so callers
-        # with `except TraceParseError:` don't crash.
+        # Deeply-nested JSON blows past some recursion limit on the way
+        # in. Which limit depends on the host: Windows CPython 3.12
+        # (small default stack) hits `json.loads`'s recursion first;
+        # Linux/macOS (larger stack) often parse the JSON fine and hit
+        # pydantic's `recursion_depth_exceeded` during model validation.
+        # Both paths must wrap as `TraceParseError` — callers with
+        # `except TraceParseError:` should not see a raw RecursionError.
         depth = 5000
         payload = "[" * depth + "1" + "]" * depth
         bad_line = '{"call_id": "c0", "tool": "x", "response_content": ' + payload + "}"
         path = tmp_path / "deep.jsonl"
         path.write_text(bad_line + "\n", encoding="utf-8")
-        with pytest.raises(TraceParseError, match=r"nested too deep|invalid JSON"):
+        with pytest.raises(
+            TraceParseError,
+            match=r"nested too deep|invalid JSON|recursion_depth_exceeded|maximum validation depth",
+        ):
             load_jsonl(path)
 
     def test_non_string_timestamp_raises(self, tmp_path: Path) -> None:
