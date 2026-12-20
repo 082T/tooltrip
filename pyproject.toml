@@ -32,7 +32,7 @@ classifiers = [
 ]
 dependencies = [
     "pydantic>=2.6,<3",
-    "jsonschema>=4.0,<5",
+    "jsonschema>=4.26.0,<5",
 ]
 
 [project.optional-dependencies]
